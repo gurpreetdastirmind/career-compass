@@ -1,0 +1,348 @@
+{
+  "version": "1.0",
+  "streams": [
+    { "id": "medical",    "label": "Medical / PCB" },
+    { "id": "nonmedical", "label": "Non-medical / PCM" },
+    { "id": "commerce",   "label": "Commerce" },
+    { "id": "humanities", "label": "Humanities" },
+    { "id": "other",      "label": "Other / Not sure" }
+  ],
+  "subjects": [
+    { "id": "maths",       "label": "Maths",              "streamId": "nonmedical" },
+    { "id": "physics",     "label": "Physics",            "streamId": "nonmedical" },
+    { "id": "chemistry",   "label": "Chemistry",          "streamId": "nonmedical" },
+    { "id": "biology",     "label": "Biology",            "streamId": "medical" },
+    { "id": "computing",   "label": "Computing",          "streamId": "nonmedical" },
+    { "id": "economics",   "label": "Business/Economics", "streamId": "commerce" },
+    { "id": "accounts",    "label": "Accountancy",        "streamId": "commerce" },
+    { "id": "languages",   "label": "Languages",          "streamId": "humanities" },
+    { "id": "arts",        "label": "Arts / Social Studies", "streamId": "humanities" }
+  ],
+  "questions": [
+    {
+      "id": "q1",
+      "prompt": "Which activity sounds most interesting? (Select up to 2)",
+      "maxSelect": 2,
+      "scored": true,
+      "options": [
+        { "id": "analyse",   "label": "Analyse numbers and patterns",         "weights": { "analysis": 3, "technology": 1 } },
+        { "id": "build",     "label": "Build or repair something",            "weights": { "technology": 3, "analysis": 1 } },
+        { "id": "design",    "label": "Create designs or stories",            "weights": { "creativity": 3 } },
+        { "id": "help",      "label": "Help people solve problems",           "weights": { "people": 3 } },
+        { "id": "organise",  "label": "Organise a business or event",         "weights": { "business": 3, "people": 1 } },
+        { "id": "research",  "label": "Investigate a research question",      "weights": { "research": 3, "analysis": 1 } }
+      ]
+    },
+    {
+      "id": "q2",
+      "prompt": "Which project would you enjoy? (Select up to 2)",
+      "maxSelect": 2,
+      "scored": true,
+      "options": [
+        { "id": "dashboard", "label": "A data dashboard",                     "weights": { "analysis": 2, "technology": 2 } },
+        { "id": "app_robot", "label": "An app or robot",                      "weights": { "technology": 3, "creativity": 1 } },
+        { "id": "experiment","label": "A science experiment",                 "weights": { "research": 3 } },
+        { "id": "campaign",  "label": "A marketing campaign",                 "weights": { "business": 2, "creativity": 2, "people": 1 } },
+        { "id": "community", "label": "A community initiative",               "weights": { "people": 3 } },
+        { "id": "story",     "label": "A story or design project",            "weights": { "creativity": 3 } }
+      ]
+    },
+    {
+      "id": "q3",
+      "prompt": "Which subjects do you enjoy? (Select up to 2)",
+      "maxSelect": 2,
+      "scored": true,
+      "options": [
+        { "id": "maths",     "label": "Maths",                      "weights": { "analysis": 3 } },
+        { "id": "biology",   "label": "Biology",                    "weights": { "research": 3 } },
+        { "id": "computing", "label": "Computing",                  "weights": { "technology": 3 } },
+        { "id": "business",  "label": "Business / Economics",       "weights": { "business": 3 } },
+        { "id": "languages", "label": "Languages",                  "weights": { "people": 2, "creativity": 1 } },
+        { "id": "arts",      "label": "Arts / Social Studies",      "weights": { "creativity": 2, "people": 2 } }
+      ]
+    },
+    {
+      "id": "q4",
+      "prompt": "What kind of work style suits you? (Select up to 2)",
+      "maxSelect": 2,
+      "scored": true,
+      "options": [
+        { "id": "investigate", "label": "Investigating and analysing",        "weights": { "analysis": 2, "research": 2 } },
+        { "id": "hands_on",    "label": "Practical, hands-on work",           "weights": { "technology": 2, "research": 1 } },
+        { "id": "creative",    "label": "Creative work",                      "weights": { "creativity": 3 } },
+        { "id": "collab",      "label": "Collaborating with people",          "weights": { "people": 3 } },
+        { "id": "structured",  "label": "Structured business tasks",          "weights": { "business": 3 } }
+      ]
+    },
+    {
+      "id": "q5",
+      "prompt": "What motivates you most? (Select up to 2)",
+      "maxSelect": 2,
+      "scored": true,
+      "options": [
+        { "id": "discovery",   "label": "Discovery and learning",             "weights": { "research": 3 } },
+        { "id": "solve",       "label": "Solving practical problems",         "weights": { "technology": 2, "analysis": 2 } },
+        { "id": "impact",      "label": "Social impact",                      "weights": { "people": 3 } },
+        { "id": "entrepreneur","label": "Entrepreneurship",                   "weights": { "business": 3, "creativity": 1 } },
+        { "id": "expression",  "label": "Creative expression",                "weights": { "creativity": 3 } }
+      ]
+    },
+    {
+      "id": "q6",
+      "prompt": "How interested are you in technology? (Select 1)",
+      "maxSelect": 1,
+      "scored": true,
+      "options": [
+        { "id": "very",   "label": "Very interested",     "weights": { "technology": 3 } },
+        { "id": "some",   "label": "Somewhat interested", "weights": { "technology": 2 } },
+        { "id": "unsure", "label": "Unsure",              "weights": {}, "neutral": true },
+        { "id": "no",     "label": "Prefer non-tech",     "weights": {} }
+      ]
+    },
+    {
+      "id": "q7",
+      "prompt": "Which skills would you like to explore? (Select up to 2)",
+      "maxSelect": 2,
+      "scored": true,
+      "options": [
+        { "id": "analysis",   "label": "Analysis",       "weights": { "analysis": 3 } },
+        { "id": "coding",     "label": "Coding",         "weights": { "technology": 3 } },
+        { "id": "design",     "label": "Design",         "weights": { "creativity": 3 } },
+        { "id": "comm",       "label": "Communication",  "weights": { "people": 3 } },
+        { "id": "lab",        "label": "Lab research",   "weights": { "research": 3 } },
+        { "id": "leadership", "label": "Leadership",     "weights": { "business": 2, "people": 2 } }
+      ]
+    },
+    {
+      "id": "q8",
+      "prompt": "What is your main exploration goal? (Select 1)",
+      "maxSelect": 1,
+      "scored": false,
+      "options": [
+        { "id": "higher",   "label": "Higher studies",        "weights": {} },
+        { "id": "skills",   "label": "Practical skills",      "weights": {} },
+        { "id": "business", "label": "Entrepreneurship",      "weights": {} },
+        { "id": "research", "label": "Research",              "weights": {} },
+        { "id": "notsure",  "label": "Not sure yet",          "weights": {} }
+      ]
+    }
+  ],
+  "careers": [
+    {
+      "id": "business_analyst",
+      "title": "Business Analyst",
+      "domain": "business",
+      "interestWeights": { "analysis": 0.6, "business": 0.4 },
+      "skills": ["Excel", "SQL", "statistics", "communication"],
+      "educationRoutes": ["Commerce / analytics degrees", "Business analytics diplomas"],
+      "eligibilityNote": "Verify institution-specific prerequisites.",
+      "starterProject": "Mini sales dashboard",
+      "roadmap": [
+        "Week 1: spreadsheet analysis",
+        "Week 2: statistics and charts",
+        "Week 3: SQL basics",
+        "Week 4: mini sales dashboard"
+      ],
+      "sources": ["Reviewed internal reference"],
+      "reviewedOn": "2026-12-01"
+    },
+    {
+      "id": "data_analyst",
+      "title": "Data Analyst",
+      "domain": "data",
+      "interestWeights": { "analysis": 0.6, "technology": 0.4 },
+      "skills": ["Python", "SQL", "visualisation"],
+      "educationRoutes": ["Statistics / computing degrees", "Data analytics certificates"],
+      "eligibilityNote": "Verify institution-specific prerequisites.",
+      "starterProject": "Public dataset exploration",
+      "roadmap": [
+        "Week 1: spreadsheet basics",
+        "Week 2: Python fundamentals",
+        "Week 3: SQL queries",
+        "Week 4: charted report"
+      ],
+      "sources": ["Reviewed internal reference"],
+      "reviewedOn": "2026-12-01"
+    },
+    {
+      "id": "software_developer",
+      "title": "Software Developer",
+      "domain": "software",
+      "interestWeights": { "technology": 0.7, "analysis": 0.3 },
+      "skills": ["Programming", "problem-solving", "version control"],
+      "educationRoutes": ["Computer science / IT degrees", "Coding bootcamps"],
+      "eligibilityNote": "Verify institution-specific prerequisites.",
+      "starterProject": "Simple to-do app",
+      "roadmap": [
+        "Week 1: HTML & CSS",
+        "Week 2: JavaScript basics",
+        "Week 3: build a small app",
+        "Week 4: publish it online"
+      ],
+      "sources": ["Reviewed internal reference"],
+      "reviewedOn": "2026-12-01"
+    },
+    {
+      "id": "graphic_designer",
+      "title": "Graphic Designer",
+      "domain": "design",
+      "interestWeights": { "creativity": 0.7, "people": 0.3 },
+      "skills": ["Design tools", "typography", "visual storytelling"],
+      "educationRoutes": ["Design degrees", "Portfolio-based diplomas"],
+      "eligibilityNote": "Portfolio often matters more than marks; verify requirements.",
+      "starterProject": "Personal brand kit",
+      "roadmap": [
+        "Week 1: design principles",
+        "Week 2: typography & colour",
+        "Week 3: create 3 mockups",
+        "Week 4: publish portfolio page"
+      ],
+      "sources": ["Reviewed internal reference"],
+      "reviewedOn": "2026-12-01"
+    },
+    {
+      "id": "clinical_researcher",
+      "title": "Clinical / Life Sciences Researcher",
+      "domain": "life_sciences",
+      "interestWeights": { "research": 0.6, "analysis": 0.4 },
+      "skills": ["Lab techniques", "data interpretation", "reporting"],
+      "educationRoutes": ["Life-sciences degrees", "Specialised biomedical courses"],
+      "eligibilityNote": "Regulated path — verify eligibility independently.",
+      "starterProject": "Mini literature review + lab safety primer",
+      "roadmap": [
+        "Week 1: read a review paper",
+        "Week 2: study basic lab safety",
+        "Week 3: simple biology experiment",
+        "Week 4: write a 1-page report"
+      ],
+      "sources": ["Reviewed internal reference"],
+      "reviewedOn": "2026-12-01"
+    },
+    {
+      "id": "marketing_coordinator",
+      "title": "Marketing Coordinator",
+      "domain": "marketing",
+      "interestWeights": { "business": 0.5, "creativity": 0.3, "people": 0.2 },
+      "skills": ["Campaign planning", "copywriting", "analytics"],
+      "educationRoutes": ["Business / marketing degrees", "Marketing certificates"],
+      "eligibilityNote": "Verify institution-specific prerequisites.",
+      "starterProject": "Instagram-style campaign mockup",
+      "roadmap": [
+        "Week 1: study 3 campaigns",
+        "Week 2: draft a campaign plan",
+        "Week 3: create sample posts",
+        "Week 4: review engagement metrics"
+      ],
+      "sources": ["Reviewed internal reference"],
+      "reviewedOn": "2026-12-01"
+    },
+    {
+      "id": "mechanical_engineer",
+      "title": "Mechanical Engineer",
+      "domain": "engineering",
+      "interestWeights": { "technology": 0.5, "analysis": 0.3, "research": 0.2 },
+      "skills": ["CAD", "physics", "problem solving"],
+      "educationRoutes": ["Mechanical engineering degrees", "Polytechnic diplomas"],
+      "eligibilityNote": "Verify institution-specific prerequisites and entrance exams.",
+      "starterProject": "CAD sketch of a simple machine",
+      "roadmap": [
+        "Week 1: physics basics",
+        "Week 2: intro to CAD tool",
+        "Week 3: model a simple part",
+        "Week 4: present 3 sketches"
+      ],
+      "sources": ["Reviewed internal reference"],
+      "reviewedOn": "2026-12-01"
+    },
+    {
+      "id": "teacher_educator",
+      "title": "Teacher / Educator",
+      "domain": "education",
+      "interestWeights": { "people": 0.6, "creativity": 0.2, "research": 0.2 },
+      "skills": ["Communication", "planning", "patience"],
+      "educationRoutes": ["Education degrees", "Subject-specific B.Ed routes"],
+      "eligibilityNote": "Regulated path — verify eligibility independently.",
+      "starterProject": "Teach a 10-minute topic",
+      "roadmap": [
+        "Week 1: pick a topic you love",
+        "Week 2: structure a mini lesson",
+        "Week 3: record yourself",
+        "Week 4: get feedback and refine"
+      ],
+      "sources": ["Reviewed internal reference"],
+      "reviewedOn": "2026-12-01"
+    },
+    {
+      "id": "cybersecurity_analyst",
+      "title": "Cybersecurity Analyst",
+      "domain": "cybersecurity",
+      "interestWeights": { "technology": 0.6, "analysis": 0.4 },
+      "skills": ["Networking", "Linux basics", "risk awareness"],
+      "educationRoutes": ["IT / cybersecurity degrees", "Certifications later"],
+      "eligibilityNote": "Verify institution-specific prerequisites.",
+      "starterProject": "Password hygiene audit",
+      "roadmap": [
+        "Week 1: networking basics",
+        "Week 2: Linux intro",
+        "Week 3: online safety tips",
+        "Week 4: write a personal security checklist"
+      ],
+      "sources": ["Reviewed internal reference"],
+      "reviewedOn": "2026-12-01"
+    },
+    {
+      "id": "financial_analyst",
+      "title": "Finance & FinTech Analyst",
+      "domain": "finance",
+      "interestWeights": { "analysis": 0.5, "business": 0.5 },
+      "skills": ["Excel", "financial literacy", "reporting"],
+      "educationRoutes": ["Commerce / finance degrees", "FinTech certificates"],
+      "eligibilityNote": "Verify institution-specific prerequisites.",
+      "starterProject": "Personal budget tracker",
+      "roadmap": [
+        "Week 1: spreadsheet basics",
+        "Week 2: budget template",
+        "Week 3: mock stock watch",
+        "Week 4: summary report"
+      ],
+      "sources": ["Reviewed internal reference"],
+      "reviewedOn": "2026-12-01"
+    },
+    {
+      "id": "law_social_sciences",
+      "title": "Law / Social Sciences Explorer",
+      "domain": "law",
+      "interestWeights": { "people": 0.4, "analysis": 0.3, "creativity": 0.3 },
+      "skills": ["Reading & writing", "critical thinking", "debate"],
+      "educationRoutes": ["Law / humanities degrees"],
+      "eligibilityNote": "Regulated path — verify eligibility and entrance exams independently.",
+      "starterProject": "Write a 500-word argument on a current topic",
+      "roadmap": [
+        "Week 1: read a case summary",
+        "Week 2: outline an argument",
+        "Week 3: draft 500 words",
+        "Week 4: ask someone to critique it"
+      ],
+      "sources": ["Reviewed internal reference"],
+      "reviewedOn": "2026-12-01"
+    },
+    {
+      "id": "ai_researcher",
+      "title": "AI / Machine Learning Explorer",
+      "domain": "ai",
+      "interestWeights": { "technology": 0.5, "analysis": 0.3, "research": 0.2 },
+      "skills": ["Python", "linear algebra", "curiosity"],
+      "educationRoutes": ["CS / maths degrees", "AI specialisations later"],
+      "eligibilityNote": "Verify institution-specific prerequisites.",
+      "starterProject": "Train a tiny image classifier",
+      "roadmap": [
+        "Week 1: Python basics",
+        "Week 2: intro to ML concepts",
+        "Week 3: follow a tiny tutorial",
+        "Week 4: write up what you learned"
+      ],
+      "sources": ["Reviewed internal reference"],
+      "reviewedOn": "2026-12-01"
+    }
+  ]
+}
