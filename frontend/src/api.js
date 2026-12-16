@@ -1,6 +1,6 @@
 import { localRecommend, substantiveCount } from './scoring.js';
 
-const API_BASE = import.meta.env.VITE_API_BASE || '';   // '' = same-origin
+const API_BASE = import.meta.env.VITE_API_BASE || 'https://career-compass-r3qy.onrender.com';   // '' = same-origin
 
 let cachedQuestionnaire = null;
 
