@@ -4,6 +4,7 @@ import SurveyScreen from './screens/SurveyScreen.jsx';
 import ResultsScreen from './screens/ResultsScreen.jsx';
 import DetailScreen from './screens/DetailScreen.jsx';
 import { fetchQuestionnaire, getRecommendations } from './api.js';
+import logoImg from './image/logo122.png';
 
 export default function App() {
   const [screen, setScreen] = useState('welcome');
@@ -58,7 +59,9 @@ export default function App() {
     <header className="topbar">
       <div className="topbar-inner">
         <div className="brand">
-          <div className="brand-mark">A</div>
+          <div className="brand-logo">
+            <img src={logoImg} alt="AstirMind logo" />
+          </div>
           <div className="brand-text">
             <span className="brand-name">AstirMind</span>
             <span className="brand-sub">Career Compass</span>
