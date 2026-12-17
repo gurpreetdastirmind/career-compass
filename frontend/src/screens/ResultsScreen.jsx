@@ -11,7 +11,6 @@ const DIM_LABEL = {
 
 export default function ResultsScreen({ result, onExplore, onRestart }) {
   const scores = result.interestScores || {};
-  const max = 100;
 
   return (
     <div>
@@ -25,11 +24,11 @@ export default function ResultsScreen({ result, onExplore, onRestart }) {
           <h2>Your interests</h2>
           {Object.entries(scores).map(([dim, val]) => (
             <div key={dim} className="bar-row">
-              <div>{DIM_LABEL[dim] || dim}</div>
+              <div className="bar-label">{DIM_LABEL[dim] || dim}</div>
               <div className="bar-track">
-                <div className="bar-fill" style={{ width: `${(val / max) * 100}%` }} />
+                <div className="bar-fill" style={{ width: `${Math.min(100, val)}%` }} />
               </div>
-              <div style={{ textAlign: 'right' }}>{val}</div>
+              <div className="bar-value">{val}</div>
             </div>
           ))}
         </div>
@@ -49,7 +48,12 @@ export default function ResultsScreen({ result, onExplore, onRestart }) {
         <div>
           <h2>Explore these 3 pathways</h2>
           {result.recommendations.map((c, i) => (
-            <CareerCard key={c.careerId} index={i} career={c} onExplore={onExplore} />
+            <CareerCard
+              key={c.careerId}
+              index={i}
+              career={c}
+              onExplore={onExplore}
+            />
           ))}
         </div>
       )}
@@ -57,19 +61,27 @@ export default function ResultsScreen({ result, onExplore, onRestart }) {
       {result.status === 'insufficient' && result.exploration?.length > 0 && (
         <div>
           <h2>General exploration options</h2>
-          {result.exploration.map(c => (
-            <CareerCard key={c.id} career={{ ...c, careerId: c.id, score: 0, reasons: [] }} onExplore={onExplore} />
+          {result.exploration.map((c, i) => (
+            <CareerCard
+              key={c.id}
+              index={i}
+              career={{ ...c, careerId: c.id, score: 0, reasons: [] }}
+              onExplore={onExplore}
+            />
           ))}
         </div>
       )}
 
       <div className="disclaimer">
-        {result.disclaimer || 'These are exploratory suggestions based on your stated interests, not a validated aptitude test. Verify admission requirements and discuss options with a counsellor.'}
+        {result.disclaimer ||
+          'These are exploratory suggestions based on your stated interests, not a validated aptitude test. Verify admission requirements and discuss options with a counsellor.'}
       </div>
 
       <div className="row">
         <div className="spacer" />
-        <button className="btn btn-ghost" onClick={onRestart}>New student</button>
+        <button className="btn btn-ghost" onClick={onRestart}>
+          New student
+        </button>
       </div>
     </div>
   );
