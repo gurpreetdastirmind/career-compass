@@ -367,3 +367,186 @@ p { margin: 0 0 12px; }
   .container { max-width: 100%; padding: 0; }
   .card, .career-card { box-shadow: none; border: 1px solid #ccc; break-inside: avoid; }
 }
+
+
+/* --- Hero Banner --- */
+.hero {
+  background: linear-gradient(135deg, #0f2546 0%, #173a6b 55%, #127d84 100%);
+  color: #fff;
+  border-radius: 18px;
+  padding: 28px 30px;
+  margin-bottom: 22px;
+  box-shadow: 0 10px 28px rgba(15, 37, 70, 0.2);
+}
+.hero-eyebrow {
+  display: inline-block;
+  font-size: 11.5px;
+  font-weight: 700;
+  letter-spacing: 0.1em;
+  text-transform: uppercase;
+  color: #9fe3e8;
+  margin-bottom: 8px;
+}
+.hero h1 {
+  color: #fff;
+  font-size: 28px;
+  margin-bottom: 8px;
+}
+.hero-sub {
+  color: rgba(255, 255, 255, 0.86);
+  font-size: 14.5px;
+  max-width: 620px;
+  margin-bottom: 16px;
+}
+.hero-pills {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px;
+}
+.hero-pills span {
+  background: rgba(255, 255, 255, 0.14);
+  border: 1px solid rgba(255, 255, 255, 0.22);
+  color: #fff;
+  font-size: 12.5px;
+  font-weight: 600;
+  padding: 5px 11px;
+  border-radius: 999px;
+}
+
+/* --- Card Head & Step Chip --- */
+.card-head {
+  display: flex;
+  justify-content: space-between;
+  align-items: flex-start;
+  gap: 12px;
+  margin-bottom: 14px;
+}
+.step-chip, .choice-chip {
+  font-size: 12px;
+  font-weight: 700;
+  color: var(--teal-dark);
+  background: var(--teal-light);
+  border: 1px solid var(--teal-border);
+  padding: 4px 10px;
+  border-radius: 999px;
+  white-space: nowrap;
+}
+
+/* --- Stream Cards --- */
+.stream-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(250px, 1fr));
+  gap: 12px;
+}
+.stream-card {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  text-align: left;
+  padding: 14px 16px;
+  border-radius: 12px;
+  border: 1.5px solid var(--border);
+  background: #fff;
+  cursor: pointer;
+  font-family: inherit;
+  transition: all 0.16s ease;
+}
+.stream-card:hover {
+  border-color: var(--teal);
+  transform: translateY(-1px);
+  box-shadow: 0 6px 16px rgba(15, 37, 70, 0.06);
+}
+.stream-card.selected {
+  border-color: var(--teal);
+  background: var(--teal-light);
+  box-shadow: inset 0 0 0 1px var(--teal);
+}
+.stream-icon {
+  font-size: 22px;
+  width: 40px;
+  height: 40px;
+  border-radius: 10px;
+  background: #eef4fb;
+  display: grid;
+  place-items: center;
+  flex-shrink: 0;
+}
+.stream-info {
+  display: flex;
+  flex-direction: column;
+  flex: 1;
+}
+.stream-info strong {
+  font-size: 14.5px;
+  color: var(--navy);
+}
+.stream-info small {
+  font-size: 12px;
+  color: var(--muted);
+}
+.stream-check {
+  width: 22px;
+  height: 22px;
+  border-radius: 50%;
+  background: var(--teal);
+  color: #fff;
+  font-size: 12px;
+  font-weight: 800;
+  display: grid;
+  place-items: center;
+  flex-shrink: 0;
+}
+
+.btn-lg { padding: 12px 24px; font-size: 15px; }
+.optional { font-weight: 500; color: var(--muted); font-size: 13px; }
+
+/* --- Survey --- */
+.survey-top {
+  display: flex;
+  justify-content: space-between;
+  align-items: flex-end;
+  margin-bottom: 12px;
+}
+.question-card { padding: 26px 28px; }
+.question-prompt { font-size: 19px; margin-bottom: 16px; }
+.selection-meta {
+  display: flex;
+  gap: 6px;
+  align-items: center;
+  font-size: 13px;
+  color: var(--muted);
+  margin-top: 4px;
+}
+.roadmap-note { color: var(--teal-dark); font-weight: 600; }
+.error-text { color: #c62828; font-size: 14px; margin-top: 8px; font-weight: 600; }
+
+/* --- Detail Enhancements --- */
+.detail-hero h1 { font-size: 26px; margin-top: 4px; }
+.route-list {
+  margin: 8px 0 0;
+  padding-left: 18px;
+  font-size: 14.5px;
+  color: var(--navy-soft);
+}
+.project-box {
+  background: #f0f7f8;
+  border: 1px solid var(--teal-border);
+  border-radius: 10px;
+  padding: 12px 16px;
+  font-weight: 600;
+  color: var(--teal-dark);
+}
+.roadmap-list li {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+}
+.week-badge {
+  background: var(--navy);
+  color: #fff;
+  font-size: 11px;
+  font-weight: 700;
+  padding: 3px 9px;
+  border-radius: 999px;
+  white-space: nowrap;
+}

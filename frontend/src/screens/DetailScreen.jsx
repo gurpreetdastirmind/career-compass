@@ -1,54 +1,69 @@
 export default function DetailScreen({ career, onBack, onRestart }) {
-  const title = career.title;
   const skills = career.skills || [];
   const routes = career.educationRoutes || [];
   const roadmap = career.roadmap || [];
+  const matchPct = Math.round((career.score || 0) * 100);
 
   return (
     <div>
       <button className="btn btn-ghost" onClick={onBack}>← Back to results</button>
 
-      <div className="card">
-        <h1>{title}</h1>
-        <p className="muted">
-          {career.domain} · match {Math.round((career.score || 0) * 100)}%
-        </p>
+      <div className="card detail-hero">
+        <div className="career-card-top">
+          <div>
+            <span className="hero-eyebrow">{career.domain} pathway</span>
+            <h1>{career.title}</h1>
+          </div>
+          {career.score > 0 && (
+            <span className="match-pill">{matchPct}% interest match</span>
+          )}
+        </div>
 
         {career.reasons?.length > 0 && (
-          <>
-            <h3>Why explore {title}?</h3>
-            <ul>
+          <div className="section-block">
+            <h3>Why explore {career.title}?</h3>
+            <ul className="reasons">
               {career.reasons.map((r, i) => <li key={i}>{r}</li>)}
             </ul>
-          </>
+          </div>
         )}
 
-        <h3>Skills to build</h3>
-        <p>{skills.map((s, i) => <span key={i} className="tag">{s}</span>)}</p>
+        <div className="section-block">
+          <h3>Skills to build</h3>
+          <div>
+            {skills.map((s, i) => <span key={i} className="tag">{s}</span>)}
+          </div>
+        </div>
 
-        <h3>Education routes</h3>
-        <ul>
-          {routes.map((r, i) => <li key={i}>{r}</li>)}
-        </ul>
-
-        {career.eligibilityNote && (
-          <p className="muted">{career.eligibilityNote}</p>
-        )}
+        <div className="section-block">
+          <h3>Education routes</h3>
+          <ul className="route-list">
+            {routes.map((r, i) => <li key={i}>{r}</li>)}
+          </ul>
+          {career.eligibilityNote && (
+            <p className="muted" style={{ marginTop: 8 }}>{career.eligibilityNote}</p>
+          )}
+        </div>
 
         {career.starterProject && (
-          <>
+          <div className="section-block">
             <h3>Starter project</h3>
-            <p>{career.starterProject}</p>
-          </>
+            <div className="project-box">{career.starterProject}</div>
+          </div>
         )}
 
         {roadmap.length > 0 && (
-          <>
+          <div className="section-block">
             <h3>30-day starter plan</h3>
-            <ul>
-              {roadmap.map((step, i) => <li key={i}>{step}</li>)}
-            </ul>
-          </>
+            <ol className="roadmap-list">
+              {roadmap.map((step, i) => (
+                <li key={i}>
+                  <span className="week-badge">Week {i + 1}</span>
+                  <span>{step}</span>
+                </li>
+              ))}
+            </ol>
+          </div>
         )}
       </div>
 
@@ -60,7 +75,7 @@ export default function DetailScreen({ career, onBack, onRestart }) {
 
       <div className="row">
         <button className="btn btn-ghost" onClick={() => window.print()}>
-          Save / print
+          🖨 Save / print report
         </button>
         <div className="spacer" />
         <button className="btn" onClick={onRestart}>New student</button>

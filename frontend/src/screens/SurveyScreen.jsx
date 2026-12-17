@@ -9,15 +9,15 @@ export default function SurveyScreen({
   const questions = questionnaire.questions;
   const q = questions[index];
   const isLast = index === questions.length - 1;
+  const selected = answers[q.id] || [];
 
   const toggle = (optId) => {
-    const current = answers[q.id] || [];
     let next;
-    if (current.includes(optId)) {
-      next = current.filter(x => x !== optId);
+    if (selected.includes(optId)) {
+      next = selected.filter(x => x !== optId);
     } else {
-      if (current.length >= q.maxSelect) return;
-      next = [...current, optId];
+      if (selected.length >= q.maxSelect) return;
+      next = [...selected, optId];
     }
     setAnswers({ ...answers, [q.id]: next });
   };
@@ -35,36 +35,53 @@ export default function SurveyScreen({
     else setIndex(index + 1);
   };
 
+  const submit = (ans) => onSubmit(ans);
+
   return (
     <div>
-      <h2>Interest assessment</h2>
-      <p className="muted">
-        Question {index + 1} / {questions.length}
-      </p>
+      <div className="survey-top">
+        <div>
+          <span className="hero-eyebrow">Interest assessment</span>
+          <h2>Question {index + 1} of {questions.length}</h2>
+        </div>
+        <span className="choice-chip">
+          Select up to {q.maxSelect}
+        </span>
+      </div>
+
       <ProgressBar current={index + 1} total={questions.length} />
 
-      <div className="card">
-        <h3>{q.prompt}</h3>
-        <div className="option-grid">
-          {q.options.map(o => (
-            <button
-              key={o.id}
-              className={`option ${(answers[q.id] || []).includes(o.id) ? 'selected' : ''}`}
-              onClick={() => toggle(o.id)}
-            >
-              {o.label}
-            </button>
-          ))}
-        </div>
-        <p className="muted">
-          Selected {(answers[q.id] || []).length} / {q.maxSelect}
-        </p>
+      <div className="card question-card">
+        <h3 className="question-prompt">{q.prompt}</h3>
 
-        {error && <p style={{ color: 'red' }}>{error}</p>}
+        <div className="option-grid">
+          {q.options.map(o => {
+            const active = selected.includes(o.id);
+            return (
+              <button
+                key={o.id}
+                type="button"
+                className={`option ${active ? 'selected' : ''}`}
+                onClick={() => toggle(o.id)}
+              >
+                <span>{o.label}</span>
+              </button>
+            );
+          })}
+        </div>
+
+        <div className="selection-meta">
+          <span>{selected.length} selected</span>
+          <span>·</span>
+          <span>up to {q.maxSelect}</span>
+          {q.scored === false && <span className="roadmap-note">· used only to tailor your roadmap</span>}
+        </div>
+
+        {error && <p className="error-text">{error}</p>}
 
         <div className="row">
           <button className="btn btn-ghost" onClick={onBack} disabled={loading}>
-            Back to start
+            ← Start over
           </button>
           <button className="btn btn-ghost" onClick={handleSkip} disabled={loading}>
             Skip
@@ -80,7 +97,7 @@ export default function SurveyScreen({
             </button>
           )}
           <button className="btn" onClick={handleNext} disabled={loading}>
-            {loading ? 'Scoring…' : isLast ? 'See results' : 'Next'}
+            {loading ? 'Scoring…' : isLast ? 'See my pathways →' : 'Next →'}
           </button>
         </div>
       </div>
