@@ -48,8 +48,8 @@ export default function ResultsScreen({ result, onExplore, onRestart }) {
       {result.status === 'ok' && (
         <div>
           <h2>Explore these 3 pathways</h2>
-          {result.recommendations.map(c => (
-            <CareerCard key={c.careerId} career={c} onExplore={onExplore} />
+          {result.recommendations.map((c, i) => (
+            <CareerCard key={c.careerId} index={i} career={c} onExplore={onExplore} />
           ))}
         </div>
       )}

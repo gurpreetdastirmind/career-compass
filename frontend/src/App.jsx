@@ -6,7 +6,7 @@ import DetailScreen from './screens/DetailScreen.jsx';
 import { fetchQuestionnaire, getRecommendations } from './api.js';
 
 export default function App() {
-  const [screen, setScreen] = useState('welcome'); // welcome | survey | results | detail
+  const [screen, setScreen] = useState('welcome');
   const [questionnaire, setQuestionnaire] = useState(null);
   const [profile, setProfile] = useState({ stream: '', subjects: [], answers: {} });
   const [result, setResult] = useState(null);
@@ -54,55 +54,81 @@ export default function App() {
     }
   };
 
+  const Header = (
+    <header className="topbar">
+      <div className="topbar-inner">
+        <div className="brand">
+          <div className="brand-mark">A</div>
+          <div className="brand-text">
+            <span className="brand-name">AstirMind</span>
+            <span className="brand-sub">Career Compass</span>
+          </div>
+        </div>
+        <span className="topbar-badge">Explore · Class XII</span>
+      </div>
+    </header>
+  );
+
   if (error && !questionnaire) {
     return (
-      <div className="container">
-        <div className="card">
-          <h2>Could not load the app</h2>
-          <p className="muted">{error}</p>
-          <p className="muted">Make sure the backend is running on http://127.0.0.1:3001</p>
+      <div className="app-shell">
+        {Header}
+        <div className="container">
+          <div className="card">
+            <h2>Could not load the app</h2>
+            <p className="muted">{error}</p>
+            <p className="muted">Make sure the backend is running and connected to Neon DB.</p>
+          </div>
         </div>
       </div>
     );
   }
 
   if (!questionnaire) {
-    return <div className="container">Loading…</div>;
+    return (
+      <div className="app-shell">
+        {Header}
+        <div className="container">Loading…</div>
+      </div>
+    );
   }
 
   return (
-    <div className="container">
-      {screen === 'welcome' && (
-        <WelcomeScreen
-          questionnaire={questionnaire}
-          profile={profile}
-          onStart={startSurvey}
-        />
-      )}
-      {screen === 'survey' && (
-        <SurveyScreen
-          questionnaire={questionnaire}
-          initialAnswers={profile.answers}
-          onBack={() => setScreen('welcome')}
-          onSubmit={submitSurvey}
-          loading={loading}
-          error={error}
-        />
-      )}
-      {screen === 'results' && result && (
-        <ResultsScreen
-          result={result}
-          onExplore={(c) => { setActiveCareer(c); setScreen('detail'); }}
-          onRestart={reset}
-        />
-      )}
-      {screen === 'detail' && activeCareer && (
-        <DetailScreen
-          career={activeCareer}
-          onBack={() => setScreen('results')}
-          onRestart={reset}
-        />
-      )}
+    <div className="app-shell">
+      {Header}
+      <main className="container">
+        {screen === 'welcome' && (
+          <WelcomeScreen
+            questionnaire={questionnaire}
+            profile={profile}
+            onStart={startSurvey}
+          />
+        )}
+        {screen === 'survey' && (
+          <SurveyScreen
+            questionnaire={questionnaire}
+            initialAnswers={profile.answers}
+            onBack={() => setScreen('welcome')}
+            onSubmit={submitSurvey}
+            loading={loading}
+            error={error}
+          />
+        )}
+        {screen === 'results' && result && (
+          <ResultsScreen
+            result={result}
+            onExplore={(c) => { setActiveCareer(c); setScreen('detail'); }}
+            onRestart={reset}
+          />
+        )}
+        {screen === 'detail' && activeCareer && (
+          <DetailScreen
+            career={activeCareer}
+            onBack={() => setScreen('results')}
+            onRestart={reset}
+          />
+        )}
+      </main>
     </div>
   );
 }
