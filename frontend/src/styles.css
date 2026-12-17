@@ -554,12 +554,12 @@ p { margin: 0 0 12px; }
 .brand-logo {
   width: 40px;
   height: 40px;
+  border-radius: 10px;
   overflow: hidden;
   display: grid;
   place-items: center;
-  background: transparent;
-  border: none;
-  box-shadow: none;
+  background: linear-gradient(135deg, #0f2546 0%, #127d84 100%);
+  padding: 4px;
   flex-shrink: 0;
 }
 
